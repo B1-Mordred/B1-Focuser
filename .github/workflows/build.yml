@@ -7,10 +7,10 @@ permissions:
   contents: read
 jobs:
   compile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: arduino/setup-arduino-cli@v2
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: arduino/setup-arduino-cli@7ef629dcdf0f458ab7ae83149d629443deac6eac # v2.0.0
         with:
           version: "1.2.2"
       - name: Install pinned dependencies
@@ -22,3 +22,14 @@ jobs:
         run: ./scripts/build.sh
       - name: Test firmware motion and manual switch logic (host only)
         run: bash scripts/test-host.sh
+      - name: Test firmware packaging
+        run: python3 -m unittest discover -s tests -p 'test_package_firmware.py' -v
+      - name: Package firmware and provenance
+        run: python3 scripts/package-firmware.py
+      - name: Upload firmware download
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: B1-Focuser-esp32c3-${{ github.sha }}
+          path: build/firmware-package/
+          if-no-files-found: error
+          retention-days: 90

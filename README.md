@@ -14,6 +14,7 @@ USB motorized focuser for an **SVBONY SV48P**, using an **ESP32-C3**, **28BYJ-48
 4. [First use and calibration](docs/usage.md)
 5. [Troubleshooting](docs/troubleshooting.md)
 6. [Manual focus switch on GPIO0/GPIO1](docs/manual-switch.md)
+7. [Download CI firmware and update safely (Deutsch)](docs/update-firmware.md)
 
 ## Repository layout
 
@@ -38,7 +39,7 @@ scripts/
 tests/
   manual_switch_test.cpp  Manual-control state-machine tests
 .github/workflows/
-  build.yml             Firmware compile check
+  build.yml             Compile, host tests, downloadable firmware package
 licenses/               Upstream attribution
 LICENSE                 GPL-3.0 license text
 THIRD_PARTY_NOTICES.md

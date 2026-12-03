@@ -1,5 +1,15 @@
 # Build and flash
 
+## Download prebuilt firmware
+
+Successful new **Compile firmware** runs upload a firmware package under
+**Actions → run → Artifacts**, named `B1-Focuser-esp32c3-<full commit SHA>`.
+It includes the application, bootloader, partition table, `boot_app0.bin`, flash
+arguments, SHA-256 checksums, source commit, resolved tool versions and update
+instructions. Artifacts are retained for 90 days (subject to repository policy).
+See [firmware update and position backup](update-firmware.md) before flashing.
+Only select a reviewed main-branch build for your device.
+
 ## Tested configuration
 
 - Arduino CLI 1.2.2
